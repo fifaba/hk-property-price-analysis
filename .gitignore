@@ -1,0 +1,12 @@
+# Notebook / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# 執行時產生的資料緩存與產出 / runtime caches and outputs
+rvd_private_domestic_price_index.csv
+HK_Property_vs_HSNP_Lag_Analysis.xlsx
+HSNP_vs_RVD_Correlation_Chart.png
+*.log
+.DS_Store
+Thumbs.db
