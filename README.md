@@ -66,6 +66,14 @@ Caption: left is the OLS fit for the 1-month lead with the 95% confidence band; 
 
 **English**: The report decomposes the 1–3 month lag into four mechanisms: T+0 secondary-market instant pricing (liquid, standardised assets); T+15–45 days of physical and legal friction between buyer and seller (viewings, negotiation, provisional agreement); T+30–60 days of formal sale & purchase agreement plus bank valuation and title search; T+60–90 days of Land Registry registration and RVD's monthly compilation lag. Two cross-market links are added: the wealth effect and developers' launch-pricing strategy.
 
+## 線上預覽 / Online preview
+
+**中文**：GitHub 對 notebook 內嵌的大尺寸 matplotlib 圖片（本檔約 174 KB base64）支援不穩定，檔案頁可能出現「Unable to render code block」。完整渲染（含圖表）請用 nbviewer：
+`https://nbviewer.org/github/fifaba/hk-property-price-analysis/blob/main/hk_property_vs_hsnp.ipynb`
+
+**English**: GitHub's notebook renderer is unreliable for large embedded matplotlib PNGs (≈174 KB base64 here), and the file page may show "Unable to render code block". Use nbviewer for the fully rendered version (charts included):
+`https://nbviewer.org/github/fifaba/hk-property-price-analysis/blob/main/hk_property_vs_hsnp.ipynb`
+
 ## 檔案結構 / Repository layout
 
 ```
