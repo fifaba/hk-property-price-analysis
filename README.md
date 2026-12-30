@@ -31,7 +31,8 @@
 
 ![滯後相關性分析圖 / lead–lag correlation chart](assets/hsnp_vs_rvd_lag_analysis.png)
 
-*圖：左為「領先 1 個月」的 OLS 迴歸（含 95% 置信帶），右為 Lag 0–6 的相關係數結構與 $r_{crit} \approx 0.17$ 門檻線。Left: OLS fit for the 1-month lead with the 95% confidence band. Right: correlation structure across lags 0–6 against the $r_{crit} \approx 0.17$ threshold.*
+圖說：左為「領先 1 個月」的 OLS 迴歸（含 95% 置信帶），右為 Lag 0–6 的相關係數結構與 $r_{crit}$ ≈ 0.17 門檻線。
+Caption: left is the OLS fit for the 1-month lead with the 95% confidence band; right is the correlation structure across lags 0–6 against the $r_{crit}$ ≈ 0.17 threshold.
 
 ## 資料來源 / Data sources
 
@@ -50,7 +51,7 @@
 **中文**
 
 1. **平穩化處理**：對兩組指數分別計算月度環比漲跌幅 $MoM_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100\%$，避免水平序列的偽相關。
-2. **跨期滯後**：建構地產股指數領先 $k$ 個月（$k = 0,1,\dots,6$）的序列，與當月樓價環比漲跌幅配對。
+2. **跨期滯後**：建構地產股指數領先 $k$ 個月（k = 0, 1, …, 6）的序列，與當月樓價環比漲跌幅配對。
 3. **顯著性檢驗**：計算皮爾遜相關係數 $r$，執行雙尾 t 檢定，並以 $r_{crit} \approx \pm 1.96/\sqrt{N} \approx 0.17$ 作為 95% 置信門檻；另以 OLS 回歸量化傳導斜率。
 
 **English**
