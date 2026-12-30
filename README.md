@@ -1,9 +1,9 @@
 # 香港私人住宅樓價 vs 恒生地產分類指數（^HSNP）滯後相關性分析
 # HK Private Domestic Property Prices vs Hang Seng Properties Index (^HSNP): Lead–Lag Correlation Study
 
-**中文**：本專案量化檢驗「地產股（二級市場預期）」與「實體私人住宅樓價」之間的時間傳導規律：以 2015-01 至 2026-10 共 142 個月的月度資料，把兩組指數都轉成月度環比漲跌幅（MoM %）以消除非平穩趨勢，再對恒生地產分類指數做領先 0–6 個月的平移，計算皮爾遜相關係數並執行雙尾 t 檢定（95% 顯著性門檻 $r_{crit} \approx 0.17$）。
+**中文**：本專案量化檢驗「地產股（二級市場預期）」與「實體私人住宅樓價」之間的時間傳導規律：以 2015-01 至 2026-10 共 142 個月的月度資料，把兩組指數都轉成月度環比漲跌幅（MoM %）以消除非平穩趨勢，再對恒生地產分類指數做領先 0–6 個月的平移，計算皮爾遜相關係數並執行雙尾 t 檢定（95% 顯著性門檻 r_crit ≈ 0.17）。
 
-**English**: This project quantifies how "property stocks (secondary-market expectations)" lead "physical private residential prices": over 142 months (2015-01 → 2026-10) both series are converted to month-on-month percentage changes (MoM %) to remove non-stationary trends, then the Hang Seng Properties Index (^HSNP) is shifted forward by 0–6 months to compute Pearson correlations with two-tailed t-tests (95% significance threshold $r_{crit} \approx 0.17$).
+**English**: This project quantifies how "property stocks (secondary-market expectations)" lead "physical private residential prices": over 142 months (2015-01 → 2026-10) both series are converted to month-on-month percentage changes (MoM %) to remove non-stationary trends, then the Hang Seng Properties Index (^HSNP) is shifted forward by 0–6 months to compute Pearson correlations with two-tailed t-tests (95% significance threshold r_crit ≈ 0.17).
 
 ## 核心結論 / Key findings
 
@@ -31,8 +31,8 @@
 
 ![滯後相關性分析圖 / lead–lag correlation chart](assets/hsnp_vs_rvd_lag_analysis.png)
 
-圖說：左為「領先 1 個月」的 OLS 迴歸（含 95% 置信帶），右為 Lag 0–6 的相關係數結構與 $r_{crit}$ ≈ 0.17 門檻線。
-Caption: left is the OLS fit for the 1-month lead with the 95% confidence band; right is the correlation structure across lags 0–6 against the $r_{crit}$ ≈ 0.17 threshold.
+圖說：左為「領先 1 個月」的 OLS 迴歸（含 95% 置信帶），右為 Lag 0–6 的相關係數結構與 r_crit ≈ 0.17 門檻線。
+Caption: left is the OLS fit for the 1-month lead with the 95% confidence band; right is the correlation structure across lags 0–6 against the r_crit ≈ 0.17 threshold.
 
 ## 資料來源 / Data sources
 
@@ -50,15 +50,15 @@ Caption: left is the OLS fit for the 1-month lead with the 95% confidence band; 
 
 **中文**
 
-1. **平穩化處理**：對兩組指數分別計算月度環比漲跌幅 $MoM_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100\%$，避免水平序列的偽相關。
-2. **跨期滯後**：建構地產股指數領先 $k$ 個月（k = 0, 1, …, 6）的序列，與當月樓價環比漲跌幅配對。
-3. **顯著性檢驗**：計算皮爾遜相關係數 $r$，執行雙尾 t 檢定，並以 $r_{crit} \approx \pm 1.96/\sqrt{N} \approx 0.17$ 作為 95% 置信門檻；另以 OLS 回歸量化傳導斜率。
+1. **平穩化處理**：對兩組指數分別計算月度環比漲跌幅 MoM_t = (P_t / P_{t−1} − 1) × 100%，避免水平序列的偽相關。
+2. **跨期滯後**：建構地產股指數領先 k 個月（k = 0, 1, …, 6）的序列，與當月樓價環比漲跌幅配對。
+3. **顯著性檢驗**：計算皮爾遜相關係數 r，執行雙尾 t 檢定，並以 r_crit ≈ ±1.96/√N ≈ 0.17 作為 95% 置信門檻；另以 OLS 回歸量化傳導斜率。
 
 **English**
 
-1. **Stationarity**: both series are converted to MoM percentage changes $MoM_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100\%$ to avoid spurious correlation on level series.
-2. **Lead–lag pairing**: the property index is shifted by $k$ months ($k = 0,1,\dots,6$) and paired with the current-month price change.
-3. **Significance**: Pearson $r$ with two-tailed t-tests, using $r_{crit} \approx \pm 1.96/\sqrt{N} \approx 0.17$ as the 95% threshold; an OLS slope quantifies the transmission magnitude.
+1. **Stationarity**: both series are converted to MoM percentage changes MoM_t = (P_t / P_{t−1} − 1) × 100% to avoid spurious correlation on level series.
+2. **Lead–lag pairing**: the property index is shifted by k months (k = 0, 1, …, 6) and paired with the current-month price change.
+3. **Significance**: Pearson r with two-tailed t-tests, using r_crit ≈ ±1.96/√N ≈ 0.17 as the 95% threshold; an OLS slope quantifies the transmission magnitude.
 
 ## 微觀結構解讀 / Why the lag exists
 
